@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture Numérique EHTL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: alternating full-bleed white / pale-grey sections, generous vertical rhythm,
+   one quiet navy accent reserved for links, the current edition and status markers */
+:root{
+  --white:#FFFFFF; --bg:#FBFBFD; --ink:#1D1D1F; --muted:#6E6E73; --line:#D2D2D7;
+  --accent:#253746; --navy:#253746; --gold:#EDC16B; --ocre:#BA7200; --cuivre:#BE582C;
+  --btn-bg:#253746; --btn-fg:#FFFFFF;
+  --f-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --white:#000000; --bg:#000000; --ink:#F5F5F7; --muted:#86868B; --line:#363638;
+    --accent:#8FACC2; --navy:#8FACC2; --gold:#F0CE85; --ocre:#D98F2A; --cuivre:#D97A52;
+    --btn-bg:#F0CE85; --btn-fg:#1D1D1F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --white:#000000; --bg:#000000; --ink:#F5F5F7; --muted:#86868B; --line:#363638;
+  --accent:#8FACC2; --navy:#8FACC2; --gold:#F0CE85; --ocre:#D98F2A; --cuivre:#D97A52;
+  --btn-bg:#F0CE85; --btn-fg:#1D1D1F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-sans);text-wrap:balance;line-height:1.08;margin:0;color:var(--ink);letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.side{padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.inner{max-width:980px;margin:0 auto}
+.narrow{max-width:720px;margin:0 auto}
+[hidden]{display:none!important}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.8)}
+:root[data-theme="dark"] body::before,:root:not([data-theme="light"]) body::before{background:rgba(0,0,0,.72)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body::before{background:rgba(255,255,255,.8)}}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+:root[data-theme="dark"] nav.top,:root:not([data-theme="light"]) nav.top{background:rgba(0,0,0,.72)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) nav.top{background:rgba(255,255,255,.82)}}
+.nav-in{display:flex;align-items:center;gap:24px;padding-block:14px;overflow-x:auto}
+.nav-mark{font-weight:600;font-size:.92rem;white-space:nowrap;margin-right:auto;text-decoration:none}
+nav.top a.navlink{font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap;font-weight:500;cursor:pointer}
+nav.top a.navlink:hover{color:var(--ink)}
+nav.top a.navlink.is-active{color:var(--ink)}
+.theme-btn{flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 13px;font:inherit;font-size:.74rem;font-weight:500;cursor:pointer;white-space:nowrap}
+
+.quicklinks{border-bottom:1px solid var(--line);background:var(--bg)}
+.quicklinks .inner{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-block:12px;font-size:.84rem;color:var(--muted)}
+.quicklinks .ql-label{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.quicklinks a{font-weight:600;color:var(--accent);text-decoration:none}
+.quicklinks a:hover{text-decoration:underline}
+.quicklinks .soon{font-weight:600;color:var(--muted);text-decoration:none;cursor:default}
+.quicklinks .soon .tag-soon{font-family:var(--f-mono);font-size:.64rem;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;text-transform:uppercase;letter-spacing:.03em}
+
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 108px);padding-bottom:88px;text-align:center;background:var(--white)}
+.hero .kicker{font-size:.86rem;font-weight:600;color:var(--accent);margin-bottom:14px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.5rem);font-weight:600;max-width:15ch;margin:0 auto}
+.hero p{margin:22px auto 0;max-width:40ch;color:var(--muted);font-size:1.18rem;font-weight:400}
+
+/* En-tête compact pour les pages dédiées */
+.page-head{padding-top:calc(env(safe-area-inset-top,0px) + 64px);padding-bottom:48px;text-align:center;background:var(--white)}
+.page-head .back{display:inline-block;margin-bottom:22px;font-size:.84rem;font-weight:600;color:var(--muted);text-decoration:none}
+.page-head .back:hover{color:var(--ink)}
+.page-head .kicker{font-size:.86rem;font-weight:600;color:var(--accent);margin-bottom:12px}
+.page-head h1{font-size:clamp(2.1rem,5.5vw,3.1rem);font-weight:600;max-width:20ch;margin:0 auto}
+.page-head p{margin:18px auto 0;max-width:52ch;color:var(--muted);font-size:1.08rem}
+.page-head .ext{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+
+section{padding-block:76px}
+section.alt{background:var(--bg)}
+section.tight{padding-block:52px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
+.sec-title{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:600;text-align:center;margin-bottom:12px}
+.sec-title.left{text-align:left}
+.sec-lede{color:var(--muted);text-align:center;max-width:46ch;margin:0 auto 48px;font-size:1.02rem}
+.sec-lede.left{text-align:left;margin:0 0 32px;max-width:62ch}
+
+/* Édition en cours : carte produit */
+.current-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:28px;padding:48px 44px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.03),0 24px 48px -24px rgba(0,0,0,.14)}
+:root[data-theme="dark"] .current-card,:root:not([data-theme="light"]) .current-card{background:#0A0A0B;box-shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .current-card{background:var(--white)}}
+.current-card .num{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);font-weight:500;letter-spacing:.05em;margin-bottom:10px}
+.current-card h3{font-size:clamp(1.7rem,3.4vw,2.2rem);font-weight:600;margin-bottom:10px}
+.current-card .meta{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.current-card .topics{color:var(--muted);font-size:1rem;max-width:52ch;margin:0 auto 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap;transition:transform .15s ease,opacity .15s ease}
+.btn:hover{opacity:.82}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* Archive : liste épurée */
+.timeline{max-width:640px;margin:0 auto}
+.t-item{display:flex;gap:18px;align-items:flex-start;padding-block:22px;border-top:1px solid var(--line)}
+.t-item:last-child{border-bottom:1px solid var(--line)}
+.t-item .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--line);margin-top:8px}
+.t-item.avail .dot{background:var(--ocre)}
+.t-body{flex:1;min-width:0}
+.t-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.t-head .period{font-weight:600;font-size:1.02rem}
+.t-head .ed{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:.66rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:4px 11px;border-radius:999px;flex:none}
+.pill.avail{background:rgba(186,114,0,.14);color:var(--ocre)}
+.pill.soon{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.t-item p{margin:6px 0 0;color:var(--muted);font-size:.92rem;max-width:56ch}
+.t-item .dl{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--ocre);text-decoration:none}
+.t-item .dl:hover{text-decoration:underline}
+
+/* Chantiers : cartes */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:980px;margin:0 auto}
+.card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--c,var(--navy));border-radius:22px;padding:28px;transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .card,:root:not([data-theme="light"]) .card{background:#0A0A0B}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .card{background:var(--white)}}
+.card .tag{display:inline-block;font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--c,var(--navy));margin-bottom:12px}
+.card.c-navy{--c:var(--navy)} .card.c-ocre{--c:var(--ocre)} .card.c-cuivre{--c:var(--cuivre)}
+.card h3{font-size:1.15rem;font-weight:600;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:.94rem;flex:1}
+.card .since{display:block;margin-top:16px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);opacity:.8}
+.card .more{display:inline-block;margin-top:14px;font-size:.86rem;font-weight:600;color:var(--c,var(--navy));text-decoration:none}
+.card .more:hover{text-decoration:underline}
+
+/* Pages dédiées : blocs de contenu */
+.block{max-width:720px;margin:0 auto 40px}
+.block:last-child{margin-bottom:0}
+.block h3{font-size:1.25rem;font-weight:600;margin-bottom:14px}
+.block p{color:var(--muted);margin:0 0 12px;max-width:68ch}
+.block ul{margin:0;padding-left:1.2em;color:var(--muted)}
+.block li{margin-bottom:10px;max-width:64ch}
+.block li b, .block p b{color:var(--ink);font-weight:600}
+.note{max-width:720px;margin:36px auto 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--muted);font-size:.9rem}
+:root[data-theme="dark"] .note,:root:not([data-theme="light"]) .note{background:#0A0A0B}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .note{background:var(--bg)}}
+.note b{color:var(--ink)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:720px;margin:0 auto}
+.tile-box{border:1px solid var(--line);border-radius:18px;padding:22px}
+.tile-box .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tile-box .v{font-size:1rem;font-weight:600}
+
+.people{display:flex;flex-wrap:wrap;gap:10px;max-width:720px;margin:0 auto}
+.people span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.88rem}
+
+/* Contact */
+.contact{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.contact .tile{background:var(--white);padding:22px 20px;text-align:center}
+.contact .tile b{display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.contact .tile span{font-size:.98rem;word-break:break-word}
+.copybtn{display:block;margin:10px auto 0;font-size:.76rem;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:4px 12px;cursor:pointer;font:inherit}
+
+footer{padding:40px 0 48px;text-align:center;color:var(--muted);font-size:.84rem}
+
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:640px){
+  header.hero{padding-top:calc(env(safe-area-inset-top,0px) + 72px);padding-bottom:56px}
+  .page-head{padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:36px}
+  section{padding-block:52px}
+  .current-card{padding:32px 24px}
+  .contact{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+
+<nav class="top" aria-label="Navigation">
+  <div class="nav-in side inner">
+    <a class="nav-mark" href="#" data-route="">Culture Numérique</a>
+    <a class="navlink" href="#shift-up" data-route="shift-up">Shift'UP</a>
+    <a class="navlink" href="#ia" data-route="ia">IA à l'EHTL</a>
+    <a class="navlink" href="#google-classroom" data-route="google-classroom">Google Classroom</a>
+    <a class="navlink" href="#formation" data-route="formation">Formation</a>
+    <a class="navlink" href="#archives" data-route="">Archives</a>
+    <a class="navlink" href="#contact" data-route="">Contact</a>
+    <button class="theme-btn" id="theme" type="button">Mode sombre</button>
+  </div>
+</nav>
+
+<div class="quicklinks side">
+  <div class="inner">
+    <span class="ql-label">Liens utiles</span>
+    <a href="https://shift-up-eight.vercel.app/" target="_blank" rel="noopener">Plateforme Shift'UP ↗</a>
+    <a href="https://open.spotify.com/show/3FNFTEi83ZphfA6ABrYFHs" target="_blank" rel="noopener">Webradio ↗</a>
+    <span class="soon">Playlist des écrans <span class="tag-soon">À venir</span></span>
+  </div>
+</div>
+
+<main id="view-home">
+
+  <header class="hero side">
+    <div class="kicker">EHTL</div>
+    <h1>La plateforme qui relie chaque édition</h1>
+    <p>Un PDF complet chaque trimestre. Entre deux, le point sur les chantiers, au fil de l'eau.</p>
+  </header>
+
+  <section id="edition-courante" class="side">
+    <div class="inner">
+      <div class="eyebrow">Édition en cours</div>
+      <h2 class="sec-title">À lire maintenant</h2>
+      <div class="current-card reveal">
+        <div class="num">Édition n° 1</div>
+        <h3>Rentrée 2026/2027</h3>
+        <div class="meta">Publiée le 15 septembre 2026 · 3 pages</div>
+        <div class="topics">myDevice et gestion des iPad, comptes Google Classroom, plateformes de travail, formation, accompagnement, Blended Learning, Shift'UP, groupe de travail IA.</div>
+        <a class="btn" href="https://drive.google.com/file/d/19MAMhzqeueGe3RDWmXNvnHIOG6fpYE6V/view?usp=drivesdk" target="_blank" rel="noopener">Ouvrir le PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="archives" class="alt side">
+    <div class="inner">
+      <div class="eyebrow">Archives</div>
+      <h2 class="sec-title">Toutes les éditions</h2>
+      <p class="sec-lede">Une édition par trimestre. Chacune reste disponible ici une fois publiée, pour qui veut suivre l'historique plutôt qu'une seule photo du moment.</p>
+      <div class="timeline">
+        <div class="t-item avail reveal">
+          <span class="dot"></span>
+          <div class="t-body">
+            <div class="t-head">
+              <span class="period">Rentrée · septembre 2026</span>
+              <span class="pill avail">Disponible</span>
+            </div>
+            <p>Édition n° 1. Les bases de l'année : outils, comptes, formations, accompagnement.</p>
+            <a class="dl" href="https://drive.google.com/file/d/19MAMhzqeueGe3RDWmXNvnHIOG6fpYE6V/view?usp=drivesdk" target="_blank" rel="noopener">Ouvrir le PDF →</a>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <span class="dot"></span>
+          <div class="t-body">
+            <div class="t-head">
+              <span class="period">Hiver · décembre à février</span>
+              <span class="pill soon">À venir</span>
+            </div>
+            <p>Édition n° 2. Bilan du premier trimestre et point d'étape sur les chantiers pédagogiques.</p>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <span class="dot"></span>
+          <div class="t-body">
+            <div class="t-head">
+              <span class="period">Printemps · mars à mai</span>
+              <span class="pill soon">À venir</span>
+            </div>
+            <p>Édition n° 3.</p>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <span class="dot"></span>
+          <div class="t-body">
+            <div class="t-head">
+              <span class="period">Bilan d'année · juin</span>
+              <span class="pill soon">À venir</span>
+            </div>
+            <p>Édition n° 4.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chantiers" class="side">
+    <div class="inner">
+      <div class="eyebrow">Entre deux éditions</div>
+      <h2 class="sec-title">Le point sur les chantiers</h2>
+      <p class="sec-lede">Ce qui bouge avant la prochaine édition. Mis à jour au fil de l'eau, sans attendre le prochain trimestre.</p>
+      <div class="cards">
+        <div class="card c-navy reveal">
+          <span class="tag">Outils et accès</span>
+          <h3>myDevice et iPad</h3>
+          <p>La deuxième vague de déploiement s'est terminée fin octobre. Une vérification générale des iPad est prévue à la rentrée, classe par classe, via les régents. Quelques familles restent à relancer pour leur dossier CGIE.</p>
+          <span class="since">Point du 29 octobre 2026</span>
+        </div>
+        <div class="card c-ocre reveal">
+          <span class="tag">Chantier pédagogique</span>
+          <h3>Shift'UP</h3>
+          <p>La plateforme est en production : masterclasses, badges et certificats fonctionnent. Seule l'intégration des badges au CV Europass reste à finaliser.</p>
+          <span class="since">Point du 17 novembre 2026</span>
+          <a class="more" href="#shift-up" data-route="shift-up">En savoir plus →</a>
+        </div>
+        <div class="card c-ocre reveal">
+          <span class="tag">Chantier pédagogique</span>
+          <h3>PERFIN, l'agent pédagogique IA</h3>
+          <p>Projet Erasmus+ retenu. En mode élève, PERFIN ne donne jamais la réponse : il guide et il questionne. Le dossier a été accepté pour un atelier ExplorCamp à LUDOVIA#BE 26.</p>
+          <span class="since">Point du 24 novembre 2026</span>
+          <a class="more" href="#ia" data-route="ia">En savoir plus →</a>
+        </div>
+        <div class="card c-navy reveal">
+          <span class="tag">Outils et accès</span>
+          <h3>Google Classroom</h3>
+          <p>Obligatoire en 4e et 3e, au choix avec Teams au-delà. Comptes, nommage, bonnes pratiques pédagogiques : tout est centralisé sur sa page dédiée.</p>
+          <span class="since">Charte en vigueur depuis la rentrée</span>
+          <a class="more" href="#google-classroom" data-route="google-classroom">En savoir plus →</a>
+        </div>
+        <div class="card c-cuivre reveal">
+          <span class="tag">Vigilance</span>
+          <h3>Rappel du règlement</h3>
+          <p>Smartphone utilisé hors cadre : confisqué jusqu'au soir. iPad non géré : une violation du règlement intérieur, à signaler avant toute sanction.</p>
+          <span class="since">Règle en vigueur depuis la rentrée</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt side">
+    <div class="inner">
+      <div class="eyebrow">Une question ?</div>
+      <h2 class="sec-title">Contact</h2>
+      <div class="contact reveal">
+        <div class="tile"><b>Courriel</b><span id="mailAddr">sebastien.verbert@education.lu</span><button class="copybtn" data-copy="mailAddr" type="button">Copier</button></div>
+        <div class="tile"><b>Téléphone</b><span id="phoneNum">(+352) 80 87 91, poste 523</span><button class="copybtn" data-copy="phoneNum" type="button">Copier</button></div>
+        <div class="tile"><b>Permanence</b><span>Vendredi, 12h40 à 13h15, Bistro du Campus Sud</span></div>
+        <div class="tile"><b>Problème matériel</b><span id="itAddr">informatique@ehtl.lu</span><button class="copybtn" data-copy="itAddr" type="button">Copier</button></div>
+      </div>
+      <p class="sec-lede" style="margin-top:22px">Pour tout souci matériel (iPad en panne, état du matériel, etc.), c'est <b>informatique@ehtl.lu</b> qu'il faut contacter directement.</p>
+    </div>
+  </section>
+
+  <footer class="side">Plateforme interne EHTL, Culture Numérique. Les PDF archivés sont hébergés sur Drive EHTL ; le contact ci-dessus fait foi en cas de doute sur une information.</footer>
+
+</main>
+
+<main id="view-shift-up" hidden>
+  <div class="page-head side">
+    <a class="back" href="#" data-route="">← Retour à l'accueil</a>
+    <div class="kicker">Chantier pédagogique</div>
+    <h1>Shift'UP</h1>
+    <p>La plateforme de badges numériques de l'EHTL : des masterclasses volontaires, des certificats obligatoires, et une reconnaissance qui suit l'élève.</p>
+    <div class="ext"><a class="btn" href="https://shift-up-eight.vercel.app/" target="_blank" rel="noopener">Ouvrir la plateforme Shift'UP ↗</a></div>
+  </div>
+
+  <section class="side">
+    <div class="block reveal">
+      <h3>Le teaser</h3>
+      <video controls playsinline preload="metadata" style="width:100%;max-width:720px;display:block;margin:0 auto;border-radius:20px;border:1px solid var(--line)" src="teaser.mp4"></video>
+    </div>
+    <div class="block reveal">
+      <h3>Les masterclasses</h3>
+      <p>8 masterclasses actives, reconnues d'intérêt majeur par le SCRIPT : Flocage, Modélisation 3D, WebTV, Découpeuse laser, IA générative, Fotobooks, Photographie, WebRadio. Elles restent volontaires — un élève s'y engage, il n'y est pas inscrit d'office.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Les badges, 4 paliers</h3>
+      <ul>
+        <li><b>Participant</b> — une masterclass validée.</li>
+        <li><b>Engagé</b> — trois masterclasses par semestre.</li>
+        <li><b>Co-animateur</b> — assiste le staff sur une masterclass.</li>
+        <li><b>Initiateur</b> — propose et réalise lui-même une masterclass.</li>
+      </ul>
+      <p>Un badge <b>Genius Student</b> distingue par ailleurs les élèves experts du matériel, au service du Genius Lab.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Les certificats, obligatoires</h3>
+      <p>À la différence des masterclasses, deux certificats sont attendus de tous : <b>Autonomie sur iPad et Blended Learning</b> (vérifié en présentiel au Genius Lab, échéance à la Toussaint), et <b>Ex-Babbel / Projet Voltaire</b>. Le circuit est le même : dépôt du justificatif, validation par le staff, certificat PDF signé EHTL.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Où en est-on</h3>
+      <p>La plateforme est en production : masterclasses, badges et certificats fonctionnent au quotidien. Reste à finaliser l'intégration des badges au CV Europass.</p>
+    </div>
+    <div class="block reveal">
+      <h3>L'équipe</h3>
+      <div class="people">
+        <span>Sylvie Guilleux</span>
+        <span>Gildas Le Clerc</span>
+        <span>Alain Hoffmann</span>
+        <span>Sébastien Verbert</span>
+      </div>
+    </div>
+    <div class="note">La WebRadio fait partie des 8 masterclasses Shift'UP, retrouvez-la aussi dans les liens utiles en haut de page.</div>
+  </section>
+</main>
+
+<main id="view-ia" hidden>
+  <div class="page-head side">
+    <a class="back" href="#" data-route="">← Retour à l'accueil</a>
+    <div class="kicker">Chantier pédagogique</div>
+    <h1>IA à l'EHTL : PERFIN</h1>
+    <p>Un agent pédagogique conçu pour guider, jamais pour répondre à la place de l'élève.</p>
+    <div class="ext">
+      <a class="btn" href="https://chatgpt.com/plugins/plugin_f4a736ba0948819180f7ac7928fb8162" target="_blank" rel="noopener">Essayer PERFIN ↗</a>
+      <a class="btn" href="perfin-fr.pdf" target="_blank" rel="noopener">Support de présentation (FR)</a>
+      <a class="btn" href="perfin-en.pdf" target="_blank" rel="noopener">Presentation deck (EN)</a>
+    </div>
+  </div>
+
+  <section class="side">
+    <div class="block reveal">
+      <h3>Le projet</h3>
+      <p>PERFIN est un agent pédagogique basé sur l'IA, conçu et créé par Sébastien Verbert. Le projet a été retenu dans le cadre d'un Erasmus+, et porté avec la direction, les responsables pédagogiques et des enseignants volontaires. Il est rendu possible par la dynamique Shift'UP, sans en dépendre : c'est un projet indépendant.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Le principe</h3>
+      <p>En mode élève, PERFIN ne donne jamais la réponse : il guide et il questionne. L'idée n'est pas de produire un outil que l'élève subit, mais une démarche que des enseignants sans compétences en code peuvent concevoir collectivement, pour en garder la main.</p>
+    </div>
+    <div class="block reveal">
+      <h3>La feuille de route, sur 18 mois</h3>
+      <p>Phase 1 (mois 1-2) : fondations et mobilisation interne. Le groupe est constitué, un état des lieux a été réalisé, une note de position v1 est en préparation et les premières enquêtes démarrent dès ce trimestre. Viennent ensuite la sensibilisation, des pilotes pédagogiques, puis une AI policy institutionnelle.</p>
+    </div>
+    <div class="block reveal">
+      <h3>Reconnaissance</h3>
+      <p>Le dossier a été accepté pour un atelier ExplorCamp à LUDOVIA#BE 26. Une démonstration a été faite à Spa, les mêmes questions posées en parallèle à ChatGPT et à PERFIN, pour montrer la différence d'approche.</p>
+    </div>
+  </section>
+</main>
+
+<main id="view-google-classroom" hidden>
+  <div class="page-head side">
+    <a class="back" href="#" data-route="">← Retour à l'accueil</a>
+    <div class="kicker">Outils et accès</div>
+    <h1>Google Classroom</h1>
+    <p>Les règles d'organisation, et comment en faire un usage pédagogique cohérent.</p>
+  </div>
+
+  <section class="side">
+    <div class="block reveal">
+      <h3>Organisation des comptes</h3>
+      <ul>
+        <li>Élèves : identifiant <b>prénom.nom@ebac.lu</b>, mot de passe provisoire à changer à la première connexion.</li>
+        <li>Professeurs : identifiant <b>prénom.nom@ebac.lu</b> également.</li>
+        <li>Obligatoire en 4<sup>e</sup> et 3<sup>e</sup> (1<sup>re</sup> et 2<sup>e</sup> année) ; au choix avec Teams au-delà.</li>
+        <li>Charte de nommage des classes : <b>2627-classe-référence UNTIS</b>, valable aussi bien sur Classroom que sur Teams.</li>
+        <li>Administration : Sébastien Verbert.</li>
+      </ul>
+    </div>
+    <div class="block reveal">
+      <h3>Usage pédagogique</h3>
+      <p>Google Classroom sert de point d'entrée unique pour les devoirs, les documents de cours et le feedback. Il s'intègre naturellement à la démarche de Blended Learning : dépôt des travaux, suivi des échéances, retour individualisé à l'élève plutôt qu'un simple dépôt de fichiers.</p>
+      <p>L'ouverture de comptes parents, qui permettrait de suivre les rendus à la maison, est à l'étude : la direction a demandé au groupe Shift'UP de faire le point, à condition d'avoir au préalable une charte de fonctionnement homogène entre les classes.</p>
+    </div>
+    <div class="note"><b>Note :</b> la partie « usage pédagogique » ci-dessus part de principes généraux, faute de consignes plus précises à ce stade. Des points concrets (consignes de dépôt, barème de feedback, exemples de séquences) peuvent venir la compléter.</div>
+  </section>
+</main>
+
+<main id="view-formation" hidden>
+  <div class="page-head side">
+    <a class="back" href="#" data-route="">← Retour à l'accueil</a>
+    <div class="kicker">Accompagnement</div>
+    <h1>Formation</h1>
+    <p>Deux publics, deux parcours, pour une culture numérique partagée à l'EHTL.</p>
+  </div>
+
+  <section class="side">
+    <div class="tiles reveal">
+      <div class="tile-box">
+        <div class="k">Nouveaux collègues</div>
+        <div class="v">Création de cours sur Google Classroom + culture numérique EHTL</div>
+      </div>
+      <div class="tile-box">
+        <div class="k">Tous les collègues</div>
+        <div class="v">Blended Learning + Shift'UP</div>
+      </div>
+    </div>
+    <div class="note">Statut de septembre 2026 : dates en attente du retour du sondage de disponibilités, calendrier encore à établir. À vérifier avant la prochaine édition.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, tb=document.getElementById('theme');
+  function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){tb.textContent=dark()?'Mode clair':'Mode sombre'}
+  var saved=null;
+  try{saved=localStorage.getItem('cn-ehtl-theme')}catch(e){}
+  if(saved==='dark'||saved==='light'){root.setAttribute('data-theme',saved)}
+  tb.addEventListener('click',function(){
+    var next=dark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    label();
+    try{localStorage.setItem('cn-ehtl-theme',next)}catch(e){}
+  });
+  label();
+
+  document.documentElement.classList.add('js');
+  function observeReveals(scope){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      scope.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      scope.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+  observeReveals(document);
+
+  [].forEach.call(document.querySelectorAll('.copybtn'),function(btn){
+    btn.addEventListener('click',function(){
+      var txt=document.getElementById(btn.getAttribute('data-copy')).textContent;
+      var done=function(){var old=btn.textContent;btn.textContent='Copié';setTimeout(function(){btn.textContent=old},1400)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(function(){
+          var r=document.createRange();var el=document.getElementById(btn.getAttribute('data-copy'));
+          r.selectNodeContents(el);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        });
+      }
+    });
+  });
+
+  /* Routage par hash : quelques vues dédiées, le reste reste des ancres dans l'accueil */
+  var routes=['shift-up','ia','google-classroom','formation'];
+  var views={};
+  routes.forEach(function(r){ views[r]=document.getElementById('view-'+r); });
+  var home=document.getElementById('view-home');
+
+  function currentRoute(){
+    var h=(location.hash||'').replace(/^#/,'');
+    return routes.indexOf(h)!==-1 ? h : '';
+  }
+
+  function render(){
+    var r=currentRoute();
+    home.hidden = !!r;
+    routes.forEach(function(name){ views[name].hidden = (name!==r); });
+
+    [].forEach.call(document.querySelectorAll('[data-route]'),function(a){
+      a.classList.toggle('is-active', a.getAttribute('data-route')===r);
+    });
+
+    var hash=(location.hash||'').replace(/^#/,'');
+    var target = hash ? document.getElementById(hash) : null;
+    if(target && !target.hidden && target.offsetParent!==null){
+      target.scrollIntoView();
+    } else if(!hash || !target){
+      window.scrollTo(0,0);
+    }
+    observeReveals(r ? views[r] : home);
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+
+</body>
+</html>
